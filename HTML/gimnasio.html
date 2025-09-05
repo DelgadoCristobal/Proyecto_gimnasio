@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Strong Fit Sevilla - Gimnasio</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../CSS/estilo.css" />
+    <link rel="icon" href="../imagenes/logo_simple.png" type="image/png" />
+    <style>
+      #btnLogin {
+        background-color: var(--primary-color);
+        color: white;
+        padding: 0.4rem 1.2rem;
+        font-size: 0.9rem;
+        border: none;
+        border-radius: 25px;
+        white-space: nowrap;
+        font-weight: 500;
+        transition: all 0.2s ease;
+        box-shadow: none;
+      }
+
+      #btnLogin:hover {
+        background-color: #21547d;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        transform: translateY(-1px);
+      }
+
+      #btnLogout {
+        background-color: transparent;
+        color: white;
+        padding: 0.4rem 1.2rem;
+        font-size: 0.9rem;
+        border: 2px solid white;
+        border-radius: 25px;
+        white-space: nowrap;
+        font-weight: 500;
+        transition: all 0.2s ease;
+        box-shadow: none;
+      }
+
+      #btnLogout:hover {
+        background-color: white;
+        color: var(--primary-color);
+        text-shadow: none;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark px-4 fixed-top">
+      <div class="container-fluid">
+        <!-- Logo -->
+        <a class="navbar-brand d-flex align-items-center" href="#">
+          <img
+            src="../imagenes/logo_sin_fondo.png"
+            alt="Logo Strong Fit"
+            style="height: 50px"
+          />
+        </a>
+
+        <!-- Botón para móviles -->
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Aquí se cargarán los enlaces -->
+        <div
+          class="collapse navbar-collapse justify-content-center"
+          id="navbarNav"
+        >
+          <ul class="navbar-nav" id="navbarLinks"></ul>
+        </div>
+      </div>
+      <!-- Botones   -->
+      <div class="d-flex ms-auto align-items-center gap-2">
+        <button id="btnLogin" style="display: none">Iniciar sesión</button>
+        <button id="btnLogout" class="btn btn-secondary" style="display: none">
+          Cerrar sesión
+        </button>
+      </div>
+    </nav>
+
+    <main>
+      <!-- Zona inicial -->
+      <div id="zonaInicial" class="container-fluid">
+        <!-- Home Section -->
+        <section id="home" class="hero-section">
+          <article class="recuadro">
+            <div class="contenido-recuadro">
+              <div class="row justify-content-start">
+                <div class="col-md-5 col-lg-4">
+                  <div class="card p-4 shadow rounded-4">
+                    <h1 class="fw-bold mb-3">Strong Fit Sevilla</h1>
+                    <p class="mb-1 text-primary fw-semibold">911 190 202</p>
+                    <p class="mb-2 text-muted">contacto@strongfit.es</p>
+                    <p class="mb-3">Avda. Ejemplo 123, 41000 Sevilla</p>
+
+                    <p class="fw-semibold mb-1">Horario</p>
+                    <p class="mb-1">Lunes a viernes de 07:00h a 23:00h</p>
+                    <p class="mb-1">Sábados de 09:00h a 22:00h</p>
+                    <p class="mb-3">Domingos y festivos de 09:00h a 20:00h</p>
+
+                    <div class="d-flex gap-3 flex-wrap">
+                      <button
+                        id="btnInscribirseInicio"
+                        class="btn btn-primary rounded-pill px-4"
+                      >
+                        <i class="bi bi-person-plus"></i> Inscribirse
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Carrusel de Instalaciones -->
+          <!-- padding arriba y abajo (eje y) -->
+          <article id="instalaciones" class="py-5 bg-light">
+            <div class="container">
+              <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold text-dark mb-3">
+                  Nuestras Instalaciones
+                </h2>
+                <p class="lead text-muted">
+                  Descubre nuestras modernas instalaciones equipadas con la
+                  mejor tecnología
+                </p>
+              </div>
+
+              <div
+                id="carouselInstalaciones"
+                class="carousel slide"
+                data-bs-ride="carousel"
+              >
+                <div class="carousel-indicators">
+                  <button
+                    type="button"
+                    data-bs-target="#carouselInstalaciones"
+                    data-bs-slide-to="0"
+                    class="active"
+                  ></button>
+                  <button
+                    type="button"
+                    data-bs-target="#carouselInstalaciones"
+                    data-bs-slide-to="1"
+                  ></button>
+                  <button
+                    type="button"
+                    data-bs-target="#carouselInstalaciones"
+                    data-bs-slide-to="2"
+                  ></button>
+                  <button
+                    type="button"
+                    data-bs-target="#carouselInstalaciones"
+                    data-bs-slide-to="3"
+                  ></button>
+                </div>
+                <div class="carousel-inner rounded-3">
+                  <div class="carousel-item active">
+                    <img
+                      src="../imagenes/maquinaria.jpg"
+                      class="d-block w-100 carousel-image"
+                      alt="Maquinaria"
+                    />
+                    <div class="carousel-caption d-none d-md-block">
+                      <h5>Zona de Máquinas</h5>
+                      <p>Equipamiento de última generación</p>
+                    </div>
+                  </div>
+                  <div class="carousel-item">
+                    <img
+                      src="../imagenes/maquinas.webp"
+                      class="d-block w-100 carousel-image"
+                      alt="Musculacion"
+                    />
+                    <div class="carousel-caption d-none d-md-block">
+                      <h5>Zona de Máquinas</h5>
+                      <p>Equipamiento de última generación</p>
+                    </div>
+                  </div>
+                  <div class="carousel-item">
+                    <img
+                      src="../imagenes/pesas.jpg"
+                      class="d-block w-100 carousel-image"
+                      alt="Pesas Libres"
+                    />
+                    <div class="carousel-caption d-none d-md-block">
+                      <h5>Pesas Libres</h5>
+                      <p>Amplia zona de entrenamiento con pesas</p>
+                    </div>
+                  </div>
+                  <div class="carousel-item">
+                    <img
+                      src="../imagenes/bicis.jpg"
+                      class="d-block w-100 carousel-image"
+                      alt="Cardio"
+                    />
+                    <div class="carousel-caption d-none d-md-block">
+                      <h5>Zona de cardio</h5>
+                      <p>Gran espacio donde quemar calorias</p>
+                    </div>
+                  </div>
+                </div>
+                <button
+                  class="carousel-control-prev"
+                  type="button"
+                  data-bs-target="#carouselInstalaciones"
+                  data-bs-slide="prev"
+                >
+                  <span class="carousel-control-prev-icon"></span>
+                </button>
+                <button
+                  class="carousel-control-next"
+                  type="button"
+                  data-bs-target="#carouselInstalaciones"
+                  data-bs-slide="next"
+                >
+                  <span class="carousel-control-next-icon"></span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Características -->
+          <article id="caracteristicas" class="py-5 bg-white">
+            <div class="container">
+              <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3 text-dark">
+                  ¿Por qué elegir Strong Fit Sevilla?
+                </h2>
+                <p class="lead text-muted">
+                  Ofrecemos la mejor experiencia de fitness en Sevilla con
+                  instalaciones de primera clase
+                </p>
+              </div>
+
+              <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                  <div class="feature-card text-center p-4">
+                    <div class="mb-3">
+                      <i
+                        class="bi bi-lightning-charge"
+                        style="font-size: 3rem; color: var(--primary-color)"
+                      ></i>
+                    </div>
+                    <h4 class="fw-bold mb-3">Equipamiento Moderno</h4>
+                    <p class="text-muted">
+                      Máquinas de última generación y pesas de alta calidad para
+                      un entrenamiento óptimo.
+                    </p>
+                  </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                  <div class="feature-card text-center p-4">
+                    <div class="mb-3">
+                      <i
+                        class="bi bi-people"
+                        style="font-size: 3rem; color: var(--primary-color)"
+                      ></i>
+                    </div>
+                    <h4 class="fw-bold mb-3">Entrenadores Certificados</h4>
+                    <p class="text-muted">
+                      Personal cualificado para guiarte y ayudarte a conseguir
+                      tus objetivos de fitness.
+                    </p>
+                  </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                  <div class="feature-card text-center p-4">
+                    <div class="mb-3">
+                      <i
+                        class="bi bi-clock"
+                        style="font-size: 3rem; color: var(--primary-color)"
+                      ></i>
+                    </div>
+                    <h4 class="fw-bold mb-3">Horarios Flexibles</h4>
+                    <p class="text-muted">
+                      Abierto desde las 6:00 hasta las 23:00 para adaptarnos a
+                      tu rutina diaria.
+                    </p>
+                  </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                  <div class="feature-card text-center p-4">
+                    <div class="mb-3">
+                      <i
+                        class="bi bi-award"
+                        style="font-size: 3rem; color: var(--primary-color)"
+                      ></i>
+                    </div>
+                    <h4 class="fw-bold mb-3">Clases Especializadas</h4>
+                    <p class="text-muted">
+                      Amplia variedad de clases dirigidas: yoga, pilates,
+                      crossfit, spinning y más.
+                    </p>
+                  </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                  <div class="feature-card text-center p-4">
+                    <div class="mb-3">
+                      <i
+                        class="bi bi-graph-up-arrow"
+                        style="font-size: 3rem; color: var(--primary-color)"
+                      ></i>
+                    </div>
+                    <h4 class="fw-bold mb-3">Resultados Garantizados</h4>
+                    <p class="text-muted">
+                      Programas personalizados diseñados para maximizar tus
+                      resultados en tiempo récord.
+                    </p>
+                  </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                  <div class="feature-card text-center p-4">
+                    <div class="mb-3">
+                      <i
+                        class="bi bi-heart"
+                        style="font-size: 3rem; color: var(--primary-color)"
+                      ></i>
+                    </div>
+                    <h4 class="fw-bold mb-3">Ambiente Motivador</h4>
+                    <p class="text-muted">
+                      Comunidad comprometida que te motivará a superar tus
+                      límites cada día.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Sección de Tarifas -->
+        <section id="tarifas" class="py-5 mt-4" style="display: none">
+          <div class="container">
+            <h2 class="text-center mb-5">Planes y Precios</h2>
+
+            <div class="row justify-content-center">
+              <!-- Estudiante -->
+              <div class="col-md-4 mb-4">
+                <div class="card text-center">
+                  <div class="card-body">
+                    <h3>Estudiante</h3>
+                    <h2>199.99€</h2>
+                    <p>/ año</p>
+                    <ul class="list-unstyled">
+                      <li>✔ Acceso 24/7</li>
+                      <li>✔ Zona cardio</li>
+                      <li>✔ Sala estudio</li>
+                    </ul>
+                    <button
+                      class="btn btn-gym-primary seleccionar-plan"
+                      onclick="seleccionarMembresia('Estudiante','Anual')"
+                    >
+                      Seleccionar Plan
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Básica -->
+              <div class="col-md-4 mb-4">
+                <div class="card text-center">
+                  <div class="card-body">
+                    <h3>Básica</h3>
+                    <h2>69.99€</h2>
+                    <p>/ trimestre</p>
+                    <ul class="list-unstyled">
+                      <li>✔ Acceso 24/7</li>
+                      <li>✔ Clases grupales</li>
+                      <li>✔ Zona de musculación</li>
+                      <li>✔ Área de cardio</li>
+                    </ul>
+                    <button
+                      class="btn btn-gym-primary seleccionar-plan"
+                      onclick="seleccionarMembresia('Basica','Trimestral')"
+                    >
+                      Seleccionar Plan
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Premium -->
+              <div class="col-md-4 mb-4">
+                <div class="card text-center">
+                  <div class="card-body">
+                    <h3>Premium</h3>
+                    <h2>34.99</h2>
+                    <p>/ mes</p>
+                    <ul class="list-unstyled">
+                      <li>✔ Todo lo anterior</li>
+                      <li>✔ Entrenamiento personal</li>
+                      <li>✔ Evaluación física</li>
+                    </ul>
+                    <button
+                      class="btn btn-gym-primary seleccionar-plan"
+                      onclick="seleccionarMembresia('Premium','Mensual')"
+                    >
+                      Seleccionar Plan
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Modal -->
+        <div
+          class="modal fade"
+          id="membresiaModal"
+          tabindex="-1"
+          aria-labelledby="membresiaModalLabel"
+          aria-hidden="true"
+        >
+          <div class="modal-dialog">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title" id="membresiaModalLabel">
+                  <i class="bi bi-credit-card"></i> Solicitar Membresía
+                </h5>
+                <button
+                  class="btn-close"
+                  data-bs-dismiss="modal"
+                  aria-label="Cerrar"
+                ></button>
+              </div>
+
+              <div class="modal-body">
+                <form id="membresiaModalForm">
+                  <!-- Modalidad → SELECT en vez de input -->
+                  <div class="mb-3">
+                    <label class="form-label">Modalidad</label>
+                    <select class="form-select" name="modalidad" required>
+                      <option value="Basica">Basica</option>
+                      <option value="Estudiante">Estudiante</option>
+                      <option value="Premium">Premium</option>
+                    </select>
+                  </div>
+
+                  <!-- Periodicidad -->
+                  <div class="mb-3">
+                    <label class="form-label">Periodicidad</label>
+                    <select class="form-select" name="periodicidad" required>
+                      <option value="Mensual">Mensual</option>
+                      <option value="Trimestral">Trimestral</option>
+                      <option value="Anual">Anual</option>
+                    </select>
+                  </div>
+                </form>
+              </div>
+
+              <div class="modal-footer">
+                <button
+                  type="submit"
+                  form="membresiaModalForm"
+                  class="btn btn-gym-primary"
+                >
+                  <i class="bi bi-check-circle"></i> Confirmar Inscripción
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sección Registro de Miembro -->
+        <section id="registroMiembro" class="py-5 mt-4" style="display: none">
+          <div class="container">
+            <h2 class="text-center mb-5">Registro de Miembro</h2>
+            <form id="registroForm" class="row g-3">
+              <div class="col-md-6">
+                <label for="dni" class="form-label">DNI</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="dni"
+                  name="dni"
+                  required
+                />
+              </div>
+              <div class="col-md-6">
+                <label for="nombre" class="form-label">Nombre</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="nombre"
+                  name="nombre"
+                  required
+                />
+              </div>
+              <div class="col-md-6">
+                <label for="apellidos" class="form-label">Apellidos</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="apellidos"
+                  name="apellidos"
+                  required
+                />
+              </div>
+              <div class="col-md-6">
+                <label for="fecha_nacimiento" class="form-label"
+                  >Fecha de Nacimiento</label
+                >
+                <input
+                  type="date"
+                  class="form-control"
+                  id="fecha_nacimiento"
+                  name="fecha_nacimiento"
+                  required
+                />
+              </div>
+              <div class="col-md-8">
+                <label for="direccion" class="form-label">Dirección</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="direccion"
+                  name="direccion"
+                  required
+                />
+              </div>
+              <div class="col-md-4">
+                <label for="referido" class="form-label"
+                  >Referido (opcional)</label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  id="referido"
+                  name="referido"
+                />
+              </div>
+
+              <div class="col-md-6">
+                <label for="correo_electronico" class="form-label"
+                  >Correo Electrónico</label
+                >
+                <input
+                  type="email"
+                  class="form-control"
+                  id="correo_electronico"
+                  name="correo"
+                  required
+                />
+              </div>
+              <div class="col-md-6">
+                <label for="telefono" class="form-label">Teléfono</label>
+                <input
+                  type="tel"
+                  class="form-control"
+                  id="telefono"
+                  name="telefono"
+                  required
+                />
+              </div>
+              <div class="col-12 text-center mt-4">
+                <button type="submit" class="btn btn-gym-primary">
+                  <i class="bi bi-person-check"></i> Finalizar Registro
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- Login -->
+        <section id="login" class="py-5 mt-4" style="display: none">
+          <div class="container">
+            <h2 class="text-center mb-5">Iniciar Sesión</h2>
+            <div class="row justify-content-center">
+              <div class="col-md-6">
+                <form id="formLogin" class="card p-4 shadow-sm">
+                  <div class="mb-3">
+                    <label for="emailLogin" class="form-label"
+                      >Correo electrónico</label
+                    >
+                    <input
+                      type="email"
+                      class="form-control"
+                      id="emailLogin"
+                      name="email"
+                      required
+                    />
+                  </div>
+                  <div class="mb-3">
+                    <label for="passwordLogin" class="form-label"
+                      >Contraseña (DNI)</label
+                    >
+                    <input
+                      type="password"
+                      class="form-control"
+                      id="passwordLogin"
+                      name="password"
+                      required
+                    />
+                  </div>
+                  <div class="d-grid">
+                    <button type="submit" class="btn btn-gym-primary">
+                      <i class="bi bi-box-arrow-in-right"></i> Entrar
+                    </button>
+                  </div>
+                </form>
+                <p class="text-center text-muted mt-3">
+                  ¿Aún no eres miembro? Inscríbete desde la pestaña de Tarifas
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Zona Miembro -->
+      <div id="zonaMiembro" class="py-5 mt-4" style="display: none">
+        <div class="container">
+          <!-- Sección Cuenta -->
+          <section id="cuenta">
+            <!-- Información personal -->
+            <article
+              id="Mi_informacion"
+              class="card mx-auto p-4 shadow-sm mb-4"
+              style="max-width: 850px"
+            >
+              <h3 class="text-center mb-4">Datos Personales</h3>
+
+              <form id="cuentaMiembro" class="row g-4">
+                <div class="col-md-6">
+                  <label for="cuentaNombre" class="form-label">Nombre</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="cuentaNombre"
+                    name="nombre"
+                    disabled
+                  />
+                </div>
+
+                <div class="col-md-6">
+                  <label for="cuentaApellidos" class="form-label"
+                    >Apellidos</label
+                  >
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="cuentaApellidos"
+                    name="apellidos"
+                    disabled
+                  />
+                </div>
+
+                <div class="col-md-6">
+                  <label for="cuentaCorreo" class="form-label"
+                    >Correo electrónico</label
+                  >
+                  <input
+                    type="email"
+                    class="form-control"
+                    id="cuentaCorreo"
+                    name="correo"
+                  />
+                </div>
+
+                <div class="col-md-6">
+                  <label for="cuentaTelefono" class="form-label"
+                    >Teléfono</label
+                  >
+                  <input
+                    type="tel"
+                    class="form-control"
+                    id="cuentaTelefono"
+                    name="telefono"
+                  />
+                </div>
+
+                <div class="col-md-6">
+                  <label for="cuentaDireccion" class="form-label"
+                    >Dirección</label
+                  >
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="cuentaDireccion"
+                    name="direccion"
+                  />
+                </div>
+
+                <div class="col-md-6">
+                  <label for="cuentaDni" class="form-label">DNI</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="cuentaDni"
+                    name="dni"
+                    disabled
+                  />
+                </div>
+
+                <div class="col-md-6">
+                  <label for="cuentaFechaNacimiento" class="form-label"
+                    >Fecha de nacimiento</label
+                  >
+                  <input
+                    type="date"
+                    class="form-control"
+                    id="cuentaFechaNacimiento"
+                    name="fecha_nacimiento"
+                    disabled
+                  />
+                </div>
+
+                <div class="col-md-6">
+                  <label for="cuentaFechaAlta" class="form-label"
+                    >Fecha de alta</label
+                  >
+                  <input
+                    type="date"
+                    class="form-control"
+                    id="cuentaFechaAlta"
+                    name="fecha_alta"
+                    disabled
+                  />
+                </div>
+
+                <div class="col-12 text-center mt-3">
+                  <button
+                    type="button"
+                    id="btnCuenta"
+                    class="btn btn-gym-primary px-4"
+                  >
+                    Guardar cambios
+                  </button>
+                </div>
+              </form>
+            </article>
+          </section>
+
+          <!-- Pagos y  Membresías-->
+          <section
+            id="finanzas"
+            class="card mx-auto p-4 shadow-sm mb-4 bg-light"
+            style="max-width: 900px; display: none"
+          >
+            <h4 class="text-center mb-4">Pagos y Membresías</h4>
+
+            <!-- Membresía actual -->
+            <div class="card border-primary shadow-sm mb-4">
+              <div class="card-header bg-primary text-white">
+                <i class="bi bi-card-checklist me-2"></i> Membresía actual
+              </div>
+              <div class="card-body" id="membresiaActual"></div>
+              <div class="card-footer text-end">
+                <button
+                  class="btn btn-outline-primary btn-sm"
+                  id="verMembresiasAnteriores"
+                >
+                  Ver anteriores
+                </button>
+              </div>
+              <div
+                class="card-body"
+                id="membresiasAnteriores"
+                style="display: none"
+              ></div>
+            </div>
+
+            <!-- Pagos -->
+            <div class="card border-success shadow-sm">
+              <div class="card-header bg-success text-white">
+                <i class="bi bi-cash-coin me-2"></i> Pagos
+              </div>
+              <div class="card-body">
+                <form id="filtroPagos" class="row g-3 mb-3">
+                  <div class="col-md-5">
+                    <label class="form-label">Desde</label>
+                    <input type="date" class="form-control" id="desdeFecha" />
+                  </div>
+                  <div class="col-md-5">
+                    <label class="form-label">Hasta</label>
+                    <input type="date" class="form-control" id="hastaFecha" />
+                  </div>
+                  <div class="col-md-2 d-flex align-items-end">
+                    <button
+                      class="btn btn-outline-secondary w-100"
+                      type="submit"
+                    >
+                      Filtrar
+                    </button>
+                  </div>
+                </form>
+                <div id="listaPagos"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Rutinas Section -->
+          <section id="rutinas" class="py-5 mt-4" style="display: none">
+            <div class="container mx-auto" style="max-width: 900px">
+              <h2 class="text-center mb-5">Rutinas Personalizadas</h2>
+              <div class="row mb-5">
+                <div class="col-12">
+                  <div class="card">
+                    <div class="card-header">
+                      <h5><i class="bi bi-clipboard-check"></i> Mis Rutinas</h5>
+                    </div>
+                    <div class="card-body">
+                      <div class="row row-cols-1" id="rutinasGrid">
+                        <!-- Las rutinas se cargarán dinámicamente -->
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Clases Section -->
+          <section id="clases" class="py-5 mt-4">
+            <div class="container">
+              <h2 class="text-center mb-4">Clases y Horarios</h2>
+            </div>
+
+            <!-- Tabla de clases -->
+            <div class="row mb-5">
+              <div class="col-12">
+                <div class="card">
+                  <div class="card-header">
+                    <h5><i class="bi bi-calendar3"></i> Horarios de Clases</h5>
+                  </div>
+                  <div class="card-body">
+                    <div class="table-responsive">
+                      <table class="table table-bordered" id="clasesTable">
+                        <thead>
+                          <tr>
+                            <th>Clase</th>
+                            <th>Sala</th>
+                            <th>Entrenador</th>
+                            <th>Fecha</th>
+                            <th>Hora Inicio</th>
+                            <th>Hora Fin</th>
+                            <th>Plazas Libres</th>
+                            <th>Reserva</th>
+                          </tr>
+                        </thead>
+                        <tbody id="clasesTableBody"></tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Zona administradores -->
+      <div id="zonaAdmin" class="py-5 mt-4" style="display: none">
+        <section id="adminMiembros" class="py-5 mt-4" style="display: none">
+          <div class="container">
+            <h3 class="mt-4 text-center">Gestión de Miembros</h3>
+
+            <!-- Filtros -->
+            <div class="d-flex flex-wrap gap-2 align-items-center mb-3 w-100">
+              <input
+                type="text"
+                id="filtroDniMiembro"
+                class="form-control"
+                placeholder="Filtrar por DNI..."
+                style="max-width: 200px"
+              />
+              <input
+                type="text"
+                id="filtroNombreMiembro"
+                class="form-control"
+                placeholder="Filtrar por nombre..."
+                style="max-width: 200px"
+              />
+              <input
+                type="text"
+                id="filtroApellidosMiembro"
+                class="form-control"
+                placeholder="Filtrar por apellidos..."
+                style="max-width: 200px"
+              />
+            </div>
+
+            <!-- Tabla de miembros -->
+            <div class="table-responsive mb-4">
+              <table class="table table-bordered table-striped table-hover">
+                <thead>
+                  <tr>
+                    <th>DNI</th>
+                    <th>Nombre</th>
+                    <th>Apellidos</th>
+                    <th>Cumpleaños</th>
+                    <th>Teléfono</th>
+                    <th>Dirección</th>
+                    <th>Correo</th>
+                    <th>Alta</th>
+                    <th>Referido</th>
+                    <th>Estado</th>
+                    <th>Baja</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="tablaMiembrosBody">
+                  <!-- Aquí se cargarán las filas de miembros -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Editar miembros -->
+        <section id="editarMiembroAdmin" style="display: none">
+          <article
+            class="card mx-auto p-4 shadow-sm mb-4"
+            style="max-width: 850px"
+          >
+            <h3 class="text-center mb-4">Editar Miembro</h3>
+
+            <form id="formEditarMiembroAdmin" class="row g-4">
+              <div class="col-md-6">
+                <label for="adminDni" class="form-label">DNI</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="adminDni"
+                  name="dni"
+                  readonly
+                />
+              </div>
+
+              <div class="col-md-6">
+                <label for="adminNombre" class="form-label">Nombre</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="adminNombre"
+                  name="nombre"
+                />
+              </div>
+
+              <div class="col-md-6">
+                <label for="adminApellidos" class="form-label">Apellidos</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="adminApellidos"
+                  name="apellidos"
+                />
+              </div>
+
+              <div class="col-md-6">
+                <label for="adminFechaNacimiento" class="form-label"
+                  >Fecha de Nacimiento</label
+                >
+                <input
+                  type="date"
+                  class="form-control"
+                  id="adminFechaNacimiento"
+                  name="fecha_nacimiento"
+                />
+              </div>
+
+              <div class="col-md-6">
+                <label for="adminTelefono" class="form-label">Teléfono</label>
+                <input
+                  type="tel"
+                  class="form-control"
+                  id="adminTelefono"
+                  name="telefono"
+                />
+              </div>
+
+              <div class="col-md-6">
+                <label for="adminDireccion" class="form-label">Dirección</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="adminDireccion"
+                  name="direccion"
+                />
+              </div>
+
+              <div class="col-md-6">
+                <label for="adminCorreo" class="form-label"
+                  >Correo Electrónico</label
+                >
+                <input
+                  type="email"
+                  class="form-control"
+                  id="adminCorreo"
+                  name="correo"
+                />
+              </div>
+
+              <div class="col-md-6">
+                <label for="adminReferido" class="form-label">Referido</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="adminReferido"
+                  name="referido"
+                />
+              </div>
+
+              <div class="col-md-6">
+                <label for="adminFechaAlta" class="form-label">Alta</label>
+                <input
+                  type="date"
+                  class="form-control"
+                  id="adminFechaAlta"
+                  name="fecha_alta"
+                />
+              </div>
+
+              <div class="col-md-6">
+                <label for="adminFechaBaja" class="form-label">Baja</label>
+                <input
+                  type="date"
+                  class="form-control"
+                  id="adminFechaBaja"
+                  name="fecha_baja"
+                />
+              </div>
+
+              <div class="col-md-6">
+                <label for="adminEstado" class="form-label">Estado</label>
+                <select id="adminEstado" name="estado" class="form-select">
+                  <option value="Activo">Activo</option>
+                  <option value="Inactivo">Inactivo</option>
+                </select>
+              </div>
+
+              <div class="col-12 text-center mt-3">
+                <button
+                  type="button"
+                  class="btn btn-gym-primary px-4"
+                  onclick="actualizarMiembroAdmin()"
+                >
+                  Guardar Cambios
+                </button>
+              </div>
+            </form>
+          </article>
+        </section>
+
+        <!-- Inventario -->
+        <section id="adminInventario" class="py-5 mt-4" style="display: none">
+          <div class="container">
+            <h3 class="mt-4 text-center">Inventario de Equipos</h3>
+
+            <!-- Filtros -->
+            <article class="row align-items-end mb-3">
+              <!-- Nombre -->
+              <div class="col-md-3">
+                <input
+                  type="text"
+                  id="filtroNombreEquipo"
+                  class="form-control"
+                  placeholder="Nombre"
+                />
+              </div>
+
+              <!-- Sala -->
+              <div class="col-md-3">
+                <input
+                  type="text"
+                  id="filtroSalaEquipo"
+                  class="form-control"
+                  placeholder="Sala"
+                />
+              </div>
+
+              <!-- Marca -->
+              <div class="col-md-3">
+                <input
+                  type="text"
+                  id="filtroMarcaEquipo"
+                  class="form-control"
+                  placeholder="Marca"
+                />
+              </div>
+
+              <!-- Estado -->
+              <div class="col-md-3">
+                <input
+                  type="text"
+                  id="filtroEstadoEquipo"
+                  class="form-control"
+                  placeholder="Estado"
+                />
+              </div>
+
+              <!-- Proveedor -->
+              <div class="col-md-3 mt-2">
+                <input
+                  type="text"
+                  id="filtroProveedorEquipo"
+                  class="form-control"
+                  placeholder="Proveedor"
+                />
+              </div>
+
+              <!-- Fecha desde -->
+              <div class="col-md-3 mt-2">
+                <label class="form-label">Fecha desde:</label>
+                <input type="date" id="filtroFechaDesde" class="form-control" />
+              </div>
+
+              <!-- Fecha hasta -->
+              <div class="col-md-3 mt-2">
+                <label class="form-label">Fecha hasta:</label>
+                <input type="date" id="filtroFechaHasta" class="form-control" />
+              </div>
+
+              <!-- Botón Filtrar -->
+              <div class="col-md-3 mt-2 d-grid">
+                <button class="btn btn-secondary" id="btnFiltrarEquipo">
+                  Filtrar
+                </button>
+              </div>
+            </article>
+
+            <!-- Tabla de equipos -->
+            <div class="table-responsive mb-4">
+              <table class="table table-bordered table-striped table-hover">
+                <thead>
+                  <tr>
+                    <th>Número</th>
+                    <th>Nombre</th>
+                    <th>Sala</th>
+                    <th>Marca</th>
+                    <th>Estado</th>
+                    <th>Importe (€)</th>
+                    <th>Fecha</th>
+                    <th>Proveedor</th>
+                  </tr>
+                </thead>
+                <tbody id="tablaEquiposBody">
+                  <!-- Aquí se cargarán las filas de equipos -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Empleados -->
+        <section id="adminEmpleados" class="py-5 mt-4" style="display: none">
+          <div class="container">
+            <h3 class="mb-4 text-center">Gestión de Empleados</h3>
+
+            <article class="row align-items-end mb-3">
+              <!-- Filtro nombre o DNI -->
+              <div class="col-md-3">
+                <label class="form-label">Nombre o DNI</label>
+                <input
+                  type="text"
+                  id="filtroEmpleado"
+                  class="form-control input-filtro"
+                  placeholder="Nombre o DNI"
+                />
+              </div>
+
+              <!-- Filtro turno -->
+              <div class="col-md-3">
+                <label class="form-label">Turno</label>
+                <select
+                  id="filtroTurnoEmpleado"
+                  class="form-select select-filtro"
+                >
+                  >
+                  <option value="">Todos</option>
+                  <option value="Mañana">Mañana</option>
+                  <option value="Tarde">Tarde</option>
+                </select>
+              </div>
+
+              <!-- Filtro salario mínimo -->
+              <div class="col-md-3">
+                <label class="form-label">Salario mínimo (€)</label>
+                <input
+                  type="number"
+                  id="filtroSalarioMin"
+                  class="form-control input-filtro"
+                  placeholder="mínimo"
+                />
+              </div>
+
+              <!-- Filtro salario máximo -->
+              <div class="col-md-3">
+                <label class="form-label">Salario máximo (€)</label>
+                <input
+                  type="number"
+                  id="filtroSalarioMax"
+                  class="form-control input-filtro"
+                  placeholder="máximo"
+                />
+              </div>
+
+              <!-- Filtro rol -->
+              <div class="col-md-3 mt-2">
+                <label class="form-label">Rol</label>
+                <select
+                  id="filtroRolEmpleado"
+                  class="form-select select-filtro"
+                >
+                  >
+                  <option value="">Todos</option>
+                  <option value="Recepcionista">Recepcionista</option>
+                  <option value="Entrenador">Entrenador</option>
+                  <option value="Mantenimiento">Mantenimiento</option>
+                </select>
+              </div>
+              <div class="d-flex justify-content-end mb-3">
+                <button class="btn btn-success" id="btnNuevoEmpleado">
+                  Añadir empleado
+                </button>
+              </div>
+            </article>
+
+            <article class="table-responsive">
+              <table class="table table-bordered table-striped table-hover">
+                <thead>
+                  <tr>
+                    <th>DNI</th>
+                    <th>Nombre</th>
+                    <th>Apellidos</th>
+                    <th>Teléfono</th>
+                    <th>Turno</th>
+                    <th>Salario</th>
+                    <th>Rol</th>
+                    <th>Detalle Rol</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="tablaEmpleadosBody">
+                  <!-- Aquí se cargan los empleados -->
+                </tbody>
+              </table>
+            </article>
+          </div>
+        </section>
+
+        <section id="registroEmpleado" style="display: none" class="mt-4">
+          <div class="container mt-4">
+            <h3 id="tituloEmpleado" class="text-center mb-4">
+              Registrar Empleado
+            </h3>
+            <form id="formNuevoEmpleado" class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">DNI</label>
+                <input type="text" name="dni" class="form-control" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Nombre</label>
+                <input
+                  type="text"
+                  name="nombre"
+                  class="form-control"
+                  required
+                />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Apellidos</label>
+                <input
+                  type="text"
+                  name="apellidos"
+                  class="form-control"
+                  required
+                />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Teléfono</label>
+                <input
+                  type="text"
+                  name="telefono"
+                  class="form-control"
+                  required
+                />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Turno</label>
+                <select name="turno" class="form-select" required>
+                  <option value="">Selecciona</option>
+                  <option value="Mañana">Mañana</option>
+                  <option value="Tarde">Tarde</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Salario</label>
+                <input
+                  type="number"
+                  name="salario"
+                  class="form-control"
+                  required
+                />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Rol</label>
+                <select name="rol" class="form-select" id="selectRol" required>
+                  <option value="">Selecciona rol</option>
+                  <option value="Recepcionista">Recepcionista</option>
+                  <option value="Entrenador">Entrenador</option>
+                  <option value="Mantenimiento">Mantenimiento</option>
+                </select>
+              </div>
+
+              <!-- Campo para Recepcionista -->
+              <div
+                class="col-md-6"
+                id="grupoUsuarioSistema"
+                style="display: none"
+              >
+                <label class="form-label">Usuario del sistema</label>
+                <input
+                  type="text"
+                  name="usuario_sistema"
+                  class="form-control"
+                />
+              </div>
+
+              <!-- Campo para Entrenador -->
+              <div
+                class="col-md-6"
+                id="grupoEspecialidad"
+                style="display: none"
+              >
+                <label class="form-label">Especialidad</label>
+                <input type="text" name="especialidad" class="form-control" />
+              </div>
+              <div class="col-12 d-flex justify-content-center gap-3 mt-4">
+                <button
+                  type="button"
+                  id="btnRegistrarEmpleado"
+                  class="btn btn-primary px-4"
+                  onclick="registrarEmpleado()"
+                >
+                  <i class="bi bi-person-plus"></i> Registrar
+                </button>
+
+                <button
+                  type="button"
+                  id="btnEditarEmpleado"
+                  class="btn btn-success px-4"
+                  onclick="editarEmpleado()"
+                >
+                  <i class="bi bi-save"></i> Guardar cambios
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- Estadisticas -->
+        <section id="estadisticas" style="display: none">
+          <div class="container py-5 mt-4">
+            <h3 class="text-center mb-4">
+              <i class="bi bi-bar-chart me-2"></i>Estadísticas
+            </h3>
+            <form
+              id="filtroEstadisticas"
+              class="row g-3 mb-4 justify-content-center"
+            >
+              <div class="col-md-4">
+                <label for="mes" class="form-label">Selecciona mes:</label>
+                <input
+                  type="month"
+                  id="mes"
+                  name="mes"
+                  class="form-control"
+                  value="2024-09"
+                  required
+                />
+              </div>
+            </form>
+
+            <div id="estadisticasContent"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-4 mt-5">
+      <div class="container">
+        <hr class="border-secondary mb-3" />
+        <div class="text-center">
+          <p class="mb-0 small">
+            &copy; 2025 Strong Fit Sevilla. Todos los derechos reservados.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../JS/final.js"></script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const botonInicio = document.getElementById("btnInscribirseInicio");
+
+        if (botonInicio) {
+          botonInicio.addEventListener("click", () => {
+            const form = document.getElementById("membresiaModalForm");
+            if (form) {
+              form.modalidad.value = "";
+              form.periodicidad.value = "";
+            }
+
+            const modalElement = document.getElementById("membresiaModal");
+            const modal = new bootstrap.Modal(modalElement);
+            modal.show();
+          });
+        }
+      });
+
+      // Modal nuevo miembro
+      document
+        .getElementById("btnNuevoMiembro")
+        .addEventListener("click", () => {
+          seleccionarMembresia();
+        });
+    </script>
+
+    <script>
+      //Login
+      document.addEventListener("DOMContentLoaded", () => {
+        const btnLogin = document.getElementById("btnLogin");
+
+        //Si no es null (existe), añade el listener
+        btnLogin?.addEventListener("click", () => {
+          document
+            .querySelectorAll("section")
+            .forEach((s) => (s.style.display = "none"));
+          document.getElementById("login").style.display = "block";
+        });
+      });
+    </script>
+
+    <script>
+      // Filtros
+      document.querySelectorAll(".input-filtro").forEach((input) => {
+        input.addEventListener("keyup", () => {
+          cargarEmpleados();
+        });
+      });
+
+      document.querySelectorAll(".select-filtro").forEach((select) => {
+        select.addEventListener("change", () => {
+          cargarEmpleados();
+        });
+      });
+    </script>
+  </body>
+</html>
